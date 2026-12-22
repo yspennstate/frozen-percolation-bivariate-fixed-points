@@ -1,0 +1,540 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\setlength{\emergencystretch}{2.5em}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={Fixed points of frozen percolation on the binary tree and their domains of attraction},pdfauthor={Yitzchak Shmalo}}
+
+\title[Frozen percolation on the binary tree]{Fixed points of frozen percolation on the binary tree and their domains of attraction}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\date{December 2026}
+\subjclass[2020]{60K35, 60J80, 82C27}
+\keywords{frozen percolation, recursive distributional equation, endogeny, bivariate uniqueness, domain of attraction}
+
+\raggedbottom
+\begin{document}
+\begin{abstract}
+In frozen percolation on the binary tree clusters stop growing when they become infinite. R\'ath, Swart and Terpai showed that the freezing times are not determined by the times at which the edges open.
+They did this by finding a second fixed point of a map on laws of pairs of freezing times, and they asked for all fixed points of this map and for their domains of attraction. We answer the question for pairs in which each coordinate has the law
+of Aldous' frozen percolation process. The fixed points form a curve with one parameter, a time up to which the two coordinates agree. After this time the law is a rescaled copy of the fixed point of R\'ath, Swart and Terpai.
+Every initial law of this kind converges in total variation to the fixed point with the same time of agreement. The convergence can be arbitrarily slow.
+\end{abstract}
+\maketitle
+\markboth{Frozen percolation on the binary tree}{Frozen percolation on the binary tree}
+
+\section{Introduction}\label{sec:intro}
+
+In frozen percolation on an infinite tree each edge opens at a random time with uniform law on $[0,1]$, unless one of its ends already belongs to an infinite open cluster. Such a cluster is frozen. Aldous~\cite{Ald00} constructed the process on the $3$-regular tree, which consists of oriented binary trees. On such a binary tree the time $X$ at which the root freezes,
+with $X=\infty$ if it never freezes, satisfies a recursive distributional equation. If $X_1$ and $X_2$ are the times of the two children and $\tau$ is uniform on $[0,1]$, then
+\begin{equation}\label{eq:gamma}
+X=\gamma_\tau(X_1,X_2),\qquad \gamma_\tau(x,y)=\begin{cases}x\wedge y&\text{if }x\wedge y>\tau,\\ \infty&\text{otherwise.}\end{cases}
+\end{equation}
+Here $X_1$, $X_2$ and $\tau$ are independent and $X_1$, $X_2$ and $X$ have the same law. The law in Aldous' process is $\nu$, with
+\begin{equation}\label{eq:nu}
+\nu([0,t])=1-\frac1{2t}\quad(\tfrac12\le t\le1),\qquad \nu(\{\infty\})=\tfrac12 .
+\end{equation}
+
+Aldous~\cite[Section~5.7]{Ald00} asked whether the frozen edges are determined by the times at which the edges open. For the recursion the question is whether $X$ is a function of the marks $\tau$ in the tree. If so, it is called \emph{endogenous}~\cite{AB05}. R\'ath, Swart and Terpai~\cite{RST21} proved that it is not. Their proof uses the bivariate map
+\[
+T^{(2)}\mu=\text{law of }\bigl(\gamma_\tau(X_1,X_2),\gamma_\tau(X_1',X_2')\bigr),
+\]
+where $(X_1,X_1')$ and $(X_2,X_2')$ are independent with law $\mu$, and independent of $\tau$. The law of $(X,X)$ is a fixed point when $X$ has law $\nu$. They found a second fixed point with marginals $\nu$. It is the law of two copies of $X$ that are conditionally independent given the marks.
+They believed that there are more, and posed the following problem~\cite[Problem~7]{RST21}: find all fixed points of
+\begin{equation}\label{eq:flow}
+\frac{\partial}{\partial h}\mu_h=T^{(2)}\mu_h-\mu_h,\qquad h\ge0,
+\end{equation}
+and their domains of attraction. We solve the problem for laws with both marginals equal to $\nu$. These are the laws that describe pairs of frozen percolation processes.
+
+It is convenient to change the time scale. Let $I=[0,1]\cup\{\infty\}$ with $\infty$ as an isolated point, and
+\begin{equation}\label{eq:H}
+H(x)=\frac1{2-x}\quad(0\le x\le1),\qquad H(\infty)=\infty .
+\end{equation}
+Let $\rho$ be the law on $I$ with density $\frac12$ on $[0,1]$ and $\rho(\{\infty\})=\frac12$. Then $\nu=H_\#\rho$. A \emph{coupling}\phantomsection\label{def:1} is a law on $I^2$ with both marginals $\rho$. We write $\C$ for the set of couplings and $\Delta$ for the coupling
+carried by the diagonal. The map $T^{(2)}$ becomes the following map $T$\phantomsection\label{def:2} on $\C$. Take two independent pairs with law $\eta$ and an independent uniform mark $\tau$, form the minimum in each coordinate, and replace each finite minimum $x$ with $H(x)\le\tau$ by $\infty$.
+The minimum of two independent variables with law $\rho$ has density $1-\frac x2$ on $[0,1]$, and $(1-\frac x2)H(x)=\frac12$, so $T$ maps $\C$ into itself.
+
+Let $\pi_0\in\C$ be the second fixed point of R\'ath, Swart and Terpai in this scale, that is $\rho_2^{(2)}$ in~\cite[Theorem~12]{RST21}. That it is a fixed point of $T$ follows from~\cite[Lemma~35]{RST21}. It is symmetric, and by~\cite[(1.37)]{RST21}
+\begin{equation}\label{eq:k}
+\pi_0(X\le s<Y)=ks\quad(0\le s\le1),\qquad k=0.0629\ldots
+\end{equation}
+In the notation of~\cite{RST21} the constant is $k=f_{c_2}(1)-\frac12$.
+For $0\le a<1$ let $A_a(x)=a+(1-a)x$ for $x\le1$ and $A_a(\infty)=\infty$. Define $G_a\colon\C\to\C$ by
+\begin{equation}\label{eq:G}
+G_a\eta=\frac12\int_0^a\delta_{(u,u)}\,du+\frac a2\,\delta_{(\infty,\infty)}+(1-a)\,(A_a,A_a)_\#\eta ,
+\end{equation}
+and put $G_1\eta=\Delta$. The marginals of $G_a\eta$ are $\rho$, because $(A_a)_\#\rho$ has density $\frac1{2(1-a)}$ on $[a,1]$. Let $\pi_a=G_a\pi_0$. Thus $\pi_1=\Delta$. Under $\pi_a$ the two coordinates are equal if one of them is at most $a$.
+
+\begin{theorem}\label{thm:fixed}
+The fixed points of $T$ in $\C$ are the couplings $\pi_a$, $0\le a\le1$. Equivalently, the fixed points of $T^{(2)}$ with marginals $\nu$ are the laws $(H,H)_\#\pi_a$, $0\le a\le1$.
+\end{theorem}
+
+In particular every fixed point is symmetric. In the original scale the two coordinates of $(H,H)_\#\pi_a$ agree up to the time $H(a)\in[\frac12,1]$. R\'ath, Swart and Terpai expected such fixed points, as local limits of two finite processes that are struck by
+the same lightning up to a time in $(\frac12,1)$ and by independent lightning afterwards. We do not prove such a limit theorem.
+
+For $\eta\in\C$ let the \emph{cutoff}\phantomsection\label{def:4} $a(\eta)$ be the largest $a\in[0,1]$ such that $X=Y$ almost surely on $\{X\wedge Y\le a\}$ under $\eta$. The maximum exists since $\rho$ has no atoms in $[0,1]$. We measure distance in total variation, $\norm{\eta-\eta'}=\sup_B\abs{\eta(B)-\eta'(B)}$.
+
+\begin{theorem}\label{thm:domain}
+Let $\eta_0\in\C$ have cutoff $a$, and let $\eta_h$ be the solution of $\partial_h\eta_h=T\eta_h-\eta_h$. Then $\norm{\eta_h-\pi_a}\to0$ as $h\to\infty$.
+\end{theorem}
+
+So, within $\C$, the domain of attraction of $\pi_a$ is the set of couplings with cutoff $a$. The diagonal attracts only itself. If $X$ and $Y$ differ with positive probability on $\{X\wedge Y\le s\}$ for every $s>0$, then the limit is $\pi_0$. No symmetry or regularity of $\eta_0$ is assumed.
+
+\filbreak
+\begin{theorem}\label{thm:speed}
+Let $0\le a<1$.
+\begin{enumerate}
+\item For every $g\colon[0,\infty)\to(0,\infty)$ with $g(h)\to0$ there is a symmetric $\eta_0\in\C$ with cutoff $a$ such that $\eta_h(\{(\infty,\infty)\})\ge\pi_a(\{(\infty,\infty)\})+g(h)$ for all large $h$.
+\item If $\eta_0=G_a(\rho\otimes\rho)$, then $\displaystyle\norm{\eta_h-\pi_a}\ge\frac{(1-a)(\frac12-k)^2}{1+4h(1-a)/(2-a)}$ for all $h\ge0$.
+\end{enumerate}
+\end{theorem}
+
+By (2) the distance to $\pi_0$ is at least of order $1/h$ if one starts from independent coordinates.
+
+\subsection*{Related work}
+The existence and form of $\pi_0$ are due to R\'ath, Swart and Terpai~\cite{RST21}, and we use both. They classify the fixed points that are symmetric and scale invariant. Aldous and Bandyopadhyay~\cite{AB05} showed that endogeny is equivalent to uniqueness of the bivariate fixed point, and Mach, Sturm and Swart~\cite{MSS18} removed a continuity assumption.
+For frozen percolation simulations by Bandyopadhyay~\cite{Ban04} suggested that the bivariate fixed point is not unique. In~\cite[Proposition~12]{MSS20} the problem of all bivariate fixed points and their domains of attraction is solved for a system with cooperative branching.
+There only two fixed points exist over the marginal in question, and R\'ath, Swart and Terpai asked whether frozen percolation is similar. Theorems~\ref{thm:fixed} and~\ref{thm:domain} show that it is not, since there is a curve of fixed points.
+
+R\'ath, Swart and Sz\H{o}ke~\cite{RSS22} study frozen percolation with freezing restricted to the times $\theta^n$ and find that it is endogenous for small $\theta$ only. In our earlier paper~\cite{Shm26} we showed that in that model endogeny does not imply that solutions of the frozen percolation equation on the tree are almost surely unique. That is a statement about solutions on the tree that are not required to be stationary, and it does not give bivariate fixed points.
+The equation for a single freezing time has other solutions than $\nu$, and they are listed in~\cite[Proposition~37]{RST21}. We do not treat pairs in which one or both marginals differ from $\nu$.
+
+\subsection*{Method}
+A fixed point gives a system of quadratic integral equations for the probabilities that the two coordinates lie on different sides of a level. A linear equation derived from it shows that fixed points are symmetric, and a comparison argument shows that they are ordered by their cutoffs. The maps $G_a$ preserve the equations and shift the cutoff, and this
+gives uniqueness. For the domains of attraction we view a coupling as an operator on $L^2(\rho)$. The dynamics preserves the order of positive operators, and it is squeezed between two monotone solutions. Couplings that are not positive are treated by an order for $2\times2$ matrices of couplings.
+Appendix~\ref{app:notation} lists the notation.
+
+\section{The equations for a fixed point}\label{sec:eq}
+
+For $\eta\in\C$ let $(X,Y)$ have law $\eta$. For $0\le r\le s\le1$ put
+\begin{equation}\label{eq:UV}
+U(r,s)=\eta(X\le r,\,Y>s),\qquad V(r,s)=\eta(Y\le r,\,X>s),\qquad d(s)=U(s,s).
+\end{equation}
+The marginals agree, so $V(s,s)=d(s)$. The functions $U$ and $V$ determine $\eta$. They are Lipschitz continuous, vanish for $r=0$, and satisfy
+\begin{equation}\label{eq:Ud}
+0\le U(r,s)\le\min(d(r),d(s)),\qquad d(r)-U(r,s)=\eta(X\le r,\,r<Y\le s)\le\tfrac12(s-r),
+\end{equation}
+and the same for $V$. Let
+\[
+E(r)=\int_0^rd(t)\,dt,\qquad u(r)=\int_0^rU(t,r)\,dt,\qquad v(r)=\int_0^rV(t,r)\,dt .
+\]
+
+\begin{lemma}\label{lem:eq}
+A coupling $\eta$ is a fixed point of $T$ if and only if for $0\le r\le s\le1$
+\begin{align}
+(s-r)U(r,s)+U(r,s)^2+\int_0^rU(t,s)\,dt&=E(r)-v(r),\label{eq:U}\\
+(s-r)V(r,s)+V(r,s)^2+\int_0^rV(t,s)\,dt&=E(r)-u(r).\label{eq:V}
+\end{align}
+In this case $d(s)^2=E(s)-u(s)-v(s)$.
+\end{lemma}
+
+\begin{proof}
+Let $M\eta$ be the law of the coordinatewise minimum of two independent pairs with law $\eta$. Let $L$ be the linear map that applies to a pair a common uniform mark $\tau$ and replaces each finite coordinate $x\le\tau$ by $\infty$. If $L$ is applied $n$ times to a pair with finite coordinates $x$ and $y$,
+then both survive with probability $(x\wedge y)^n$ and $x$ survives with probability $x^n$. Since $\sum_{n\ge0}2^{-n-1}x^n=H(x)$, the map $J=\sum_{n\ge0}2^{-n-1}L^n$ replaces finite coordinates $x$ with $H(x)\le\tau$ by $\infty$, for a common uniform mark $\tau$. So $T=JM$. As $J(2-L)=(2-L)J=\mathrm{id}$,
+\begin{equation}\label{eq:LM}
+T\eta=\eta\quad\Longleftrightarrow\quad2\eta=L\eta+M\eta .
+\end{equation}
+This is the equivalence in~\cite[Lemma~35]{RST21}. Applied to the marginals it shows that $\frac12(L\eta+M\eta)$ is a coupling. So~\eqref{eq:LM} can be tested on the events in~\eqref{eq:UV}. Since $\eta(Y>s)=1-\frac s2$, the event $\{X\le r,Y>s\}$ has under $M\eta$ the probability
+\[
+(1-\tfrac s2)^2-(1-\tfrac s2-U(r,s))^2=U(r,s)\bigl(2-s-U(r,s)\bigr).
+\]
+Under $L\eta$ it has the probability $\int_0^r\eta\bigl(t<X\le r,\ Y\le t\text{ or }Y>s\bigr)dt$. The integrand is
+\begin{multline*}
+\eta(Y\le t<X)-\eta(Y\le t,X>r)+\eta(X\le r,Y>s)-\eta(X\le t,Y>s)\\
+=d(t)-V(t,r)+U(r,s)-U(t,s).
+\end{multline*}
+Hence $2U=U(2-s-U)+rU-\int_0^rU(t,s)\,dt+E(r)-v(r)$ at $(r,s)$, which is~\eqref{eq:U}. Exchanging the coordinates gives~\eqref{eq:V}. The last claim is~\eqref{eq:U} with $r=s$.
+\end{proof}
+
+\begin{lemma}\label{lem:G}
+Let $0\le a<1$ and $\eta\in\C$. Then $G_a\eta$ is a fixed point of $T$ if and only if $\eta$ is.
+\end{lemma}
+
+\begin{proof}
+Let $b=1-a$ and let $U$, $V$ belong to $\eta$. The functions of $G_a\eta$ are $0$ for $r\le a$, and for $r\ge a$ they are $bU(\frac{r-a}b,\frac{s-a}b)$ and $bV(\frac{r-a}b,\frac{s-a}b)$. For $r\le a$ both sides of~\eqref{eq:U} and~\eqref{eq:V} vanish. For $r\ge a$
+each of the terms, evaluated for $G_a\eta$ at $(r,s)$, is $b^2$ times the same term for $\eta$ at $(\frac{r-a}b,\frac{s-a}b)$.
+\end{proof}
+
+By this lemma the couplings $\pi_a$ with $a<1$ are fixed points, and clearly $\pi_1=\Delta$ is one. By~\eqref{eq:k} the function $d$ of $\pi_a$, $a<1$, is
+\begin{equation}\label{eq:da}
+d_a(s)=k(s-a)_+ .
+\end{equation}
+
+\section{Proof of Theorem~\ref{thm:fixed}}\label{sec:class}
+
+\begin{lemma}\label{lem:sym}
+Every fixed point $\eta\in\C$ of $T$ is symmetric, that is $U=V$. Its cutoff $a$ satisfies $\{s:d(s)=0\}=[0,a]$.
+\end{lemma}
+
+\begin{proof}
+Let $B=u-v$. Fix $s$ with $d(s)>0$, and let
+\[
+J(r)=\int_0^r\bigl(U(t,s)-V(t,s)\bigr)dt,\qquad \ell(r)=s-r+U(r,s)+V(r,s),\qquad 0\le r\le s .
+\]
+The difference of~\eqref{eq:U} and~\eqref{eq:V} is $\ell J'+J=B$. The function $\ell$ is continuous, and it is positive on $[0,s]$, since $\ell(s)=2d(s)$. As $J(0)=0$ and $J(s)=B(s)$,
+\[
+B(s)=\int_0^s\frac1{\ell(t)}\exp\Bigl(-\int_t^s\frac{dx}{\ell(x)}\Bigr)B(t)\,dt .
+\]
+The kernel is positive and has mass $1-\exp(-\int_0^s1/\ell)<1$. If $d(s)=0$, then $U(\cdot,s)=V(\cdot,s)=0$ by~\eqref{eq:Ud} and $B(s)=0$. So $\abs B$ cannot have a positive maximum, and $B=0$. Then $J=0$ and $U(\cdot,s)=V(\cdot,s)$ for every $s$ with $d(s)>0$, and also if $d(s)=0$.
+
+If $d(s)=0$, then $u(s)=v(s)=0$, and the last claim of Lemma~\ref{lem:eq} gives $E(s)=0$. So $d=0$ on $[0,s]$, and the set of zeros of $d$ is an interval $[0,a']$. If $X=Y$ on $\{X\wedge Y\le a\}$, then $d=0$ on $[0,a]$. Conversely, let $d=0$ on $[0,a']$. If $X\ne Y$ and $X\wedge Y<a'$, then some rational $t<a'$ satisfies
+$X\le t<Y$ or $Y\le t<X$, and this has probability $0$. So $a'$ is the cutoff.
+\end{proof}
+
+\begin{lemma}\label{lem:order}
+Let $\eta_1$ and $\eta_2$ be fixed points with cutoffs $a_1<a_2$. Then $d_1\ge d_2$ on $[0,1]$.
+\end{lemma}
+
+\begin{proof}
+Let $U_i$ and $E_i$ belong to $\eta_i$, and let $e=d_1-d_2$ and $m=d_1+d_2$. By symmetry and Lemma~\ref{lem:eq}, $2u_i=E_i-d_i^2$, so the right side of~\eqref{eq:U} is $\frac12(E_i+d_i^2)$. Let $s>a_1$, so that $m(s)>0$. For $0\le t\le s$ put
+\[
+J(t)=\int_0^t(U_1-U_2)(x,s)\,dx,\quad \ell(t)=s-t+U_1(t,s)+U_2(t,s),\quad W(t)=\exp\Bigl(-\int_t^s\frac{dx}{\ell(x)}\Bigr).
+\]
+Then $\ell>0$ on $[0,s]$ and $W'=W/\ell$. The difference of the two equations~\eqref{eq:U} is
+\[
+\ell J'+J=\tfrac12\Bigl(\int_0^te(x)\,dx+m(t)e(t)\Bigr),
+\]
+and $J(s)=\frac12(\int_0^se-m(s)e(s))$. Since $(WJ)'=W'(\ell J'+J)$, integration over $[0,s]$ and an integration by parts give
+\begin{align*}
+\int_0^se(t)\,dt-m(s)e(s)&=\int_0^sW'(t)\Bigl(\int_0^te(x)\,dx+m(t)e(t)\Bigr)dt\\
+&=\int_0^se(t)\,dt-\int_0^sW(t)\Bigl(1-\frac{m(t)}{\ell(t)}\Bigr)e(t)\,dt .
+\end{align*}
+Hence
+\begin{equation}\label{eq:comp}
+m(s)e(s)=\int_0^sW(t)\Bigl(1-\frac{m(t)}{\ell(t)}\Bigr)e(t)\,dt .
+\end{equation}
+By~\eqref{eq:Ud}, $m(t)-U_1(t,s)-U_2(t,s)\le s-t$, that is $m\le\ell$. So the kernel in~\eqref{eq:comp} takes values in $[0,1]$. On $[0,a_2]$ we have $e=d_1\ge0$. On $[a_2,1]$ the function $m$ is bounded below by some $m_0>0$, since $a_2>a_1$. Therefore the negative part $e^-$ satisfies
+$e^-(s)\le m_0^{-1}\int_{a_2}^se^-(t)\,dt$ for $s\ge a_2$, and $e^-=0$ by Gronwall's lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}]
+Let $\eta$ be a fixed point with cutoff $a$. If $a=1$, then $\eta=\Delta$. Let $a<1$. By~\eqref{eq:da} the fixed point $\pi_a$ has cutoff $a$ too. For $0<\varepsilon<1$ the coupling $G_\varepsilon\pi_a$ is a fixed point with cutoff $\varepsilon+(1-\varepsilon)a>a$. Its function $d$ is $(1-\varepsilon)d_a(\frac{s-\varepsilon}{1-\varepsilon})$ for $s\ge\varepsilon$. By Lemma~\ref{lem:order}
+it is at most the function $d$ of $\eta$. Let $\varepsilon\to0$ to get $d_a\le d$. The same argument with $\eta$ and $\pi_a$ exchanged gives $d\le d_a$. So $d=d_a$.
+
+Now apply the first part of the proof of Lemma~\ref{lem:order} to $\eta$ and $\pi_a$. With $e=0$ we get $\ell J'+J=0$, so $J=0$ and the functions $U(\cdot,s)$ agree for all $s$ with $d(s)>0$. For the other $s$ they vanish. Hence $\eta=\pi_a$. The statement on $T^{(2)}$ is the change of scale $H$.
+\end{proof}
+
+\begin{remark}
+There is a second proof, which we only sketch. For a fixed point let $w_s(r)=s-r+2U(r,s)$. Differentiating~\eqref{eq:U} in $r$ gives $w_s'=2g_1(r)/w_s-1$ with $w_s(0)=s$ and $g_1=d-v'$. Similarly $V$ leads to $g_2=d-u'$. Integrating $\partial_sw_s$ over $r$ gives $g_2(s)=\frac s2\exp(-\int_0^sdr/w_s(r))$,
+and $g_1$ depends on $g_2$ in the same way. This map is increasing, and it commutes with the shifts $g\mapsto g((\,\cdot-a)_+)$ of functions that vanish at $0$. It maps $2cs$ to $2\psi(c)s$. The equation $\psi(c)=c$ is equivalent to~\cite[(1.36)]{RST21}, which has one positive solution $c_2$, and $\psi(c)>c$ for $0<c<c_2$. If $a$ is the cutoff, comparison with multiples of $(s-a)_+$ from above and of $(s-a')_+$, $a'>a$, from below
+gives $g_1(s)=g_2(s)=2c_2(s-a)_+$.
+\end{remark}
+
+\section{The dynamics as a flow of operators}\label{sec:flow}
+
+Let $0\le a<1$ and $b=1-a$. Define $R_a\colon\C\to\C$\phantomsection\label{def:5} as follows. With probability $a$ take one pair with law $\eta$. With probability $b$ take the coordinatewise minimum of two independent pairs with law $\eta$. Then replace each finite coordinate $x$ with $H(a+bx)\le\tau$ by $\infty$, where $\tau$ is an independent uniform mark.
+In particular $R_0=T$.
+
+\begin{lemma}\label{lem:R}
+We have $T(G_a\eta)=G_a(R_a\eta)$ for $\eta\in\C$, and $R_a\eta\in\C$. The fixed points of $R_a$ in $\C$ are the couplings $\pi_c$, $0\le c\le1$.
+\end{lemma}
+
+\begin{proof}
+A pair with law $G_a\eta$ is of one of three kinds: early, that is $(u,u)$ with $u\le a$, with probability $\frac a2$; equal to $(\infty,\infty)$, with probability $\frac a2$; or $(A_a(x),A_a(y))$ with $(x,y)$ of law $\eta$, with probability $b$. Consider the minimum of two such pairs. If both are of the third kind, which has probability $b^2$, it is the image under $A_a$ of the minimum of two pairs with law $\eta$.
+If one is of the third kind and the other is $(\infty,\infty)$, which has probability $ab$, it is the image under $A_a$ of one pair with law $\eta$. In all other cases, with total probability $a$, it is $(u,u)$ with $u\le a$ or $(\infty,\infty)$, and this remains so after the mark is applied. The first two cases contribute $b\,(A_a,A_a)_\#R_a\eta$ to $T(G_a\eta)$. The first marginal of $T(G_a\eta)$ is $\rho$,
+and only the other cases produce values in $[0,a)$. So they contribute the first two terms in~\eqref{eq:G}. This proves the identity, and it follows that $R_a\eta$ has marginals $\rho$. Since $G_a$ is injective, $R_a\eta=\eta$ if and only if $G_a\eta$ is a fixed point of $T$. By Lemma~\ref{lem:G} and Theorem~\ref{thm:fixed} this means $\eta=\pi_c$ for some $c$.
+\end{proof}
+
+The map $R_a$ satisfies $\norm{R_a\eta-R_a\eta'}\le2\norm{\eta-\eta'}$. So the equation $\partial_h\eta_h=R_a\eta_h-\eta_h$ has a unique solution for each initial value $\eta\in\C$. We write $S_h\eta$\phantomsection\label{def:6} for it, or $S^a_h\eta$ if $a$ has to be specified. It is the solution of
+\begin{equation}\label{eq:duhamel}
+S_h\eta=e^{-h}\eta+\int_0^he^{-(h-t)}R_a(S_t\eta)\,dt,
+\end{equation}
+and by Lemma~\ref{lem:R}
+\begin{equation}\label{eq:conj}
+S^0_h(G_a\eta)=G_a(S^a_h\eta).
+\end{equation}
+
+A coupling $\eta$ defines an operator $K$ on the real space $L^2(\rho)$ by $\langle f,Kg\rangle=\E f(X)g(Y)$. It is a contraction with $K1=1$. We use the same letter for a coupling and its operator, and we write $K^*$ for the coupling with exchanged coordinates. The diagonal coupling is the identity $\Delta$, and $\Pi=\rho\otimes\rho$\phantomsection\label{def:3} is the projection onto the constants. If $K$ and $K'$ are couplings, then so is the product $KK'$.
+Weak convergence of couplings is the same as convergence of $\langle f,Kg\rangle$ for all $f,g\in L^2(\rho)$, because continuous functions are dense. The set $\C$ is weakly compact.
+
+Consider a matrix $\mathcal{K}=(K_{ij})_{i,j\le n}$ of couplings with $K_{ji}=K_{ij}^*$. It is a self-adjoint operator on $L^2(\rho)^n$. We write $\mathcal{K}\le\mathcal{K}'$ if $\mathcal{K}'-\mathcal{K}$ is positive semidefinite, and we apply $R_a$ and $S_h$ to each entry.
+
+\begin{lemma}\label{lem:mono}
+If $0\le\mathcal{K}\le\mathcal{K}'$, then $0\le R_a\mathcal{K}\le R_a\mathcal{K}'$ and $0\le S_h\mathcal{K}\le S_h\mathcal{K}'$ for all $h\ge0$.
+\end{lemma}
+
+A related monotonicity, in the convex order of laws of random measures, holds for general recursions~\cite[Proposition~3]{MSS18}. We need matrices in order to treat couplings that are not symmetric.
+
+\begin{proof}
+For a mark $t\in[0,1]$ let $\kappa_t(x)=x$ if $H(a+bx)>t$ and $\kappa_t(x)=\infty$ otherwise. For bounded $f_1,\dots,f_n$ let $\phi_i^t=f_i\circ\kappa_t$ and $\psi_i^t(x,x')=f_i(\kappa_t(x\wedge x'))$. Then
+\[
+\sum_{i,j}\langle f_i,(R_aK_{ij})f_j\rangle=\int_0^1\Bigl(a\sum_{i,j}\langle\phi_i^t,K_{ij}\phi_j^t\rangle+b\sum_{i,j}\langle\psi_i^t,(K_{ij}\otimes K_{ij})\psi_j^t\rangle\Bigr)dt .
+\]
+The matrix $(K_{ij}\otimes K_{ij})_{i,j}$ is the compression of $\mathcal{K}\otimes\mathcal{K}$ to the subspace $\bigoplus_iL^2(\rho)_i\otimes L^2(\rho)_i$ of $L^2(\rho)^n\otimes L^2(\rho)^n$. If $0\le\mathcal{K}\le\mathcal{K}'$, then
+\[
+\mathcal{K}'\otimes\mathcal{K}'-\mathcal{K}\otimes\mathcal{K}=(\mathcal{K}'-\mathcal{K})\otimes\mathcal{K}'+\mathcal{K}\otimes(\mathcal{K}'-\mathcal{K})\ge0 .
+\]
+This proves the claim for $R_a$. The solution of~\eqref{eq:duhamel} is the limit of Picard iterates that start from the constant path, and each iteration preserves the order.
+\end{proof}
+
+\begin{lemma}\label{lem:CS}
+For $K\in\C$, $h\ge0$ and $f,g\in L^2(\rho)$
+\[
+\langle f,(S_hK-S_h\Pi)g\rangle^2\le\norm{f}_2^2\;\bigl\langle g,\bigl(S_h(K^*K)-S_h\Pi\bigr)g\bigr\rangle .
+\]
+\end{lemma}
+
+\begin{proof}
+Since $K\Pi=\Pi K=\Pi$,
+\[
+\begin{pmatrix}\Delta&K\\K^*&K^*K\end{pmatrix}-\begin{pmatrix}\Pi&\Pi\\\Pi&\Pi\end{pmatrix}=\begin{pmatrix}1\\K^*\end{pmatrix}(\Delta-\Pi)\begin{pmatrix}1&K\end{pmatrix}\ge0,
+\]
+and the second matrix is positive semidefinite. By Lemma~\ref{lem:mono} the same inequality holds after $S_h$ is applied. As $S_h\Delta=\Delta$, the Cauchy--Schwarz inequality for the positive form of the difference gives the claim, with the first factor $\langle f,(\Delta-S_h\Pi)f\rangle\le\norm f_2^2$.
+\end{proof}
+
+\section{Weak convergence}\label{sec:weak}
+
+In this section $0\le a<1$ is fixed, $R=R_a$ and $S_h=S_h^a$. The map $R$ is weakly continuous on $\C$. Indeed, for each $t$ the map $\kappa_t$ is discontinuous in at most one point of $[0,1]$. This point has measure $0$ under $\rho$ and under the law of the minimum of two independent variables with law $\rho$. So the images under $\kappa_t$ converge weakly for each $t$, and one can integrate over $t$.
+
+The coupling $\pi_0$ is a positive operator. By~\cite[(1.10), Lemma~11 and Remark~45]{RST21} it is the law of two variables that are conditionally independent and identically distributed given the marks of the tree in~\cite[Section~1.6]{RST21}, so $\langle f,\pi_0f\rangle$ is the second moment of a conditional expectation. By~\eqref{eq:G}
+\begin{equation}\label{eq:Gform}
+\langle f,(G_cK)f\rangle=\frac12\int_0^cf(u)^2du+\frac c2f(\infty)^2+(1-c)\langle f\circ A_c,K(f\circ A_c)\rangle .
+\end{equation}
+So $\pi_c\ge0$ for all $c$. A positive self-adjoint coupling $K$ satisfies $\Pi\le K\le\Delta$, since it is a contraction and fixes the constants. For every coupling $K$
+\begin{equation}\label{eq:dK}
+\langle1_{[0,s]},K1_{[0,s]}\rangle=\tfrac s2-d_K(s),
+\end{equation}
+where $d_K$ is the function $d$ of $K$. So $K\le K'$ implies $d_K\ge d_{K'}$.
+
+\begin{lemma}\label{lem:monotone}
+Let $0\le c<1$, $0<\varepsilon\le1$ and $Q_{c,\varepsilon}=(1-\varepsilon)\Delta+\varepsilon\pi_c$. Then $S_hQ_{c,\varepsilon}\to\pi_c$ and $S_h\Pi\to\pi_0$ weakly as $h\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Let $Q=Q_{c,\varepsilon}$. We have
+\[
+(1-\varepsilon)\Delta\otimes\Delta+\varepsilon\,\pi_c\otimes\pi_c-Q\otimes Q=\varepsilon(1-\varepsilon)(\Delta-\pi_c)\otimes(\Delta-\pi_c)\ge0 .
+\]
+As in the proof of Lemma~\ref{lem:mono} this implies $RQ\le(1-\varepsilon)R\Delta+\varepsilon R\pi_c=Q$. If a path $K_t$ in $\C$ satisfies $0\le K_t\le Q$ for all $t$, then
+$e^{-h}Q+\int_0^he^{-(h-t)}RK_t\,dt\le Q$. So the Picard iterates give $S_hQ\le Q$, and by Lemma~\ref{lem:mono} $S_{h+t}Q=S_h(S_tQ)\le S_hQ$. Similarly $R\Pi\ge\Pi$, because $R\Pi$ is a positive coupling, and $S_h\Pi$ is increasing in $h$.
+
+Bounded monotone families of self-adjoint operators converge weakly. Let $P=\lim S_hQ$, which is in $\C$. From $S_{h+1}Q-S_hQ=\int_h^{h+1}(RS_tQ-S_tQ)\,dt$ and the weak continuity of $R$ we get $RP=P$. By Lemma~\ref{lem:R}, $P=\pi_{c'}$ for some $c'$. Since $\pi_c\le Q$ and $S_h\pi_c=\pi_c$, we have $\pi_c\le P\le Q$. By~\eqref{eq:dK} and~\eqref{eq:da}, $\varepsilon k(s-c)_+\le d_P(s)\le k(s-c)_+$. So $c'=c$.
+In the same way $S_h\Pi$ converges to some $\pi_{c'}$. Since $\Pi\le\pi_0$, we have $\pi_{c'}\le\pi_0$ and $d_{c'}(s)\ge ks$. So $c'=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:row}
+Let $\eta\in\C$ have cutoff $0$, and let $K=S_1\eta$. For every $c\in(0,1)$ there is $\varepsilon\in(0,1]$ such that $K^*K\le Q_{c,\varepsilon}$ or $KK^*\le Q_{c,\varepsilon}$.
+\end{lemma}
+
+\begin{proof}
+For finite measures $\mu,\mu'$ on $I^2$ let $N(\mu,\mu')$ be the image of $\mu\otimes\mu'\otimes dt$ under the minimum of the two pairs, followed by $\kappa_t$ in both coordinates. Then $R\zeta\ge b\,N(\zeta,\zeta)$ for $\zeta\in\C$. By~\eqref{eq:duhamel}, $S_t\eta\ge e^{-t}\eta$, and then $S_t\eta\ge bte^{-2t}N(\eta,\eta)$ for $0\le t\le1$. With both bounds in one more application of~\eqref{eq:duhamel} we get
+\begin{equation}\label{eq:NN}
+K\ge\varepsilon_1N(N(\eta,\eta),\eta)
+\end{equation}
+as measures, with some $\varepsilon_1>0$ that depends on $a$.
+
+Since the cutoff is $0$, there is $r\in(0,c)$ with $d(r)>0$. Let $(X_1,Y_1)$ and $(X_2,Y_2)$ be independent with law $\eta$. With probability $d(r)^2$ we have $X_1\le r<Y_1$ and $Y_2\le r<X_2$. Then the minimum is $(X_1,Y_2)$. Given this event, $X_1$ and $Y_2$ are independent and their laws have no atoms, so $X_1\ne Y_2$. The function $H(a+bx)$ is strictly increasing, so with positive probability the mark
+turns the smaller of the two values into $\infty$ and keeps the larger. Hence $N(\eta,\eta)$ gives positive mass to $\{(x,\infty):x\le r\}$ or to $\{(\infty,y):y\le r\}$.
+
+Consider the first case. Take a pair $(x,\infty)$ with $x\le r$ and an independent pair $(X_3,Y_3)$ with law $\eta$. The minimum is $(x\wedge X_3,Y_3)$. If the mark is between $H(a+br)$ and $H(a+bc)$, then the first coordinate becomes $\infty$, and the second remains $Y_3$ if $Y_3\in L_c:=[c,1]\cup\{\infty\}$. By~\eqref{eq:NN} there is $\varepsilon_2>0$ with
+\[
+K(dx,dy)\ge\varepsilon_2\,\delta_\infty(dx)\,1_{L_c}(y)\rho(dy).
+\]
+So, given $X=\infty$, the conditional law of $Y$ under $K$ is at least $2\varepsilon_21_{L_c}\rho$. The coupling $K^*K$ is the law of two variables $Y,Y'$ that are conditionally independent given $X$ and have the conditional law of $K$. Therefore
+\begin{align*}
+\langle f,(\Delta-K^*K)f\rangle=\tfrac12\E(f(Y)-f(Y'))^2&\ge\varepsilon_2^2\int_{L_c}\int_{L_c}(f(y)-f(y'))^2\rho(dy)\rho(dy')\\
+&\ge\varepsilon_2^2\int_{L_c}(f(y)-f(\infty))^2\rho(dy).
+\end{align*}
+In the last step we kept the pairs in which $y$ or $y'$ is $\infty$. Under $\pi_c$ the coordinates are equal or both in $L_c$. So
+\[
+\langle f,(\Delta-\pi_c)f\rangle=\tfrac12\E_{\pi_c}(f(X)-f(Y))^2\le2\int_{L_c}(f(y)-f(\infty))^2\rho(dy).
+\]
+Hence $\Delta-K^*K\ge\varepsilon(\Delta-\pi_c)$ with $\varepsilon=\min(1,\varepsilon_2^2/2)$, which is $K^*K\le Q_{c,\varepsilon}$. In the second case the same argument applies to $K^*$ and gives $KK^*\le Q_{c,\varepsilon}$.
+\end{proof}
+
+\begin{proposition}\label{prop:weak}
+If $\eta\in\C$ has cutoff $0$, then $S_h\eta\to\pi_0$ weakly as $h\to\infty$.
+\end{proposition}
+
+\begin{proof}
+Let $K=S_1\eta$. Apply Lemma~\ref{lem:row} to a sequence $c_n\downarrow0$. After passing to a subsequence the same alternative holds for all $n$. So there are $\varepsilon_n>0$ with $Q\le Q_{c_n,\varepsilon_n}$ for all $n$, where $Q$ is one of $K^*K$ and $KK^*$. As $Q\ge\Pi$, Lemmas~\ref{lem:mono} and~\ref{lem:monotone} show that every weak limit point $P$ of $S_hQ$ satisfies $\pi_0\le P\le\pi_{c_n}$ for all $n$. By~\eqref{eq:G}, $\pi_{c_n}\to\pi_0$ weakly. So $S_hQ\to\pi_0$.
+If $Q=K^*K$, then Lemma~\ref{lem:CS} gives $S_hK-S_h\Pi\to0$ weakly, and $S_{h+1}\eta=S_hK\to\pi_0$ by Lemma~\ref{lem:monotone}. If $Q=KK^*$, use the lemma for $K^*$ and the relation $S_h(K^*)=(S_hK)^*$.
+\end{proof}
+
+\begin{corollary}\label{cor:weak}
+Let $\eta_0\in\C$ have cutoff $a$. Then the solution $\eta_h$ in Theorem~\ref{thm:domain} converges weakly to $\pi_a$. If $a<1$, then $\eta_h=G_a\zeta_h$ with $\zeta_h\in\C$.
+\end{corollary}
+
+\begin{proof}
+If $a=1$, then $\eta_h=\Delta$ for all $h$. Let $a<1$. By definition of the cutoff the restriction of $\eta_0$ to $\{x\wedge y\le a\}$ is $\frac12\int_0^a\delta_{(u,u)}du$. The rest has mass $1-\frac a2$ and lives on pairs with coordinates in $(a,1]\cup\{\infty\}$. In each coordinate the finite values have mass $\frac{1-a}2$. So the mass at $(\infty,\infty)$ is at least $1-\frac a2-(1-a)=\frac a2$. We subtract
+$\frac a2\delta_{(\infty,\infty)}$, divide by $1-a$ and undo $A_a$. This gives $\eta_0=G_a\zeta$ with $\zeta\in\C$. The cutoff of $\zeta$ is $0$, because the cutoff of $\eta_0$ is not larger than $a$. By~\eqref{eq:conj}, $\eta_h=G_a(S^a_h\zeta)$, and Proposition~\ref{prop:weak} gives $\eta_h\to G_a\pi_0=\pi_a$.
+\end{proof}
+
+\section{Convergence in total variation}\label{sec:tv}
+
+We prove Theorem~\ref{thm:domain}. Let $a<1$. By Corollary~\ref{cor:weak} the convergence is weak. Put
+\[
+\Sigma_h(x,s)=\eta_h(X>x,\,Y>s),\qquad C_h(x,s)=\frac{\Sigma_h(x,s)}{1-x/2},\qquad 0\le x,s\le1 ,
+\]
+and let $\beta_h(x,s)$\phantomsection\label{def:7} be the conditional probability $\eta_h(Y>s\mid X=x)$ for finite $x$. We write $\Sigma$, $C$ and $\beta$ for the same functions of $\pi_a$. The functions $\Sigma_h$ are Lipschitz with a common constant, so $\Sigma_h\to\Sigma$ and $C_h\to C$ uniformly.
+
+\begin{lemma}\label{lem:tail}
+Let $l_x(s)=\min\bigl(1,\frac{2-x}{2-s}\bigr)$. For almost all $x$ and $s$ in $[0,1]$
+\begin{equation}\label{eq:tail}
+\partial_h\beta_h(x,s)=-\bigl(1-l_x(s)C_h(x,s)\bigr)\beta_h(x,s)+1-l_x(0)-\int_0^sl_x'(t)\,C_h(x,t)\,\beta_h(x,t)\,dt .
+\end{equation}
+The equation holds in $L^1([0,1]^2)$.
+\end{lemma}
+
+\begin{proof}
+Consider $T\eta$ for $\eta\in\C$, and write $\beta$, $C$ for its functions here. If the first coordinate of the output is a finite value $x$, then one of the two pairs has first coordinate $x$, the other has first coordinate larger than $x$, and the mark is below $H(x)$. The density of this is $2\cdot\frac12(1-\frac x2)H(x)=\frac12$. Given this, the mark is uniform on $[0,H(x)]$, and the minimum $m'$ of the second coordinates satisfies
+$P(m'>t)=\beta(x,t)C(x,t)=:B(t)$. A finite value $t$ of $m'$ is kept with probability $\min(1,H(t)/H(x))=l_x(t)$. So the conditional probability that the second output is larger than $s$ equals
+\[
+1+\int_{[0,s]}l_x(t)\,dB(t)=1-l_x(0)+l_x(s)B(s)-\int_0^sl_x'(t)B(t)\,dt ,
+\]
+where we used $B(0)=1$. The map from a coupling to its function $\beta$ is affine and Lipschitz from total variation to $L^1([0,1]^2)$. So~\eqref{eq:tail} follows from $\partial_h\eta_h=T\eta_h-\eta_h$.
+\end{proof}
+
+\begin{lemma}\label{lem:beta}
+Let $0<\delta<1-a$ and $D=[a+\delta,1]$. Then $\beta_h\to\beta$ in $L^1(D\times[0,1])$.
+\end{lemma}
+
+\begin{proof}
+The function $1-l_x(s)C(x,s)$ is continuous and positive on $D\times[0,1]$. For $s<x$ this holds because $l_x(s)<1$ and $C\le1$. For $s>x$ it holds because $C(x,s)\le\frac{1-s/2}{1-x/2}<1$. For $s=x$ we have $C(x,x)=1-\frac{d_a(x)}{1-x/2}<1$, as $x>a$. So there are $\lambda>0$ and $h_0$ such that
+$1-l_xC_h\ge\lambda$ on $D\times[0,1]$ for $h\ge h_0$. Let $w_h=\beta_h-\beta$. The function $\beta$ satisfies~\eqref{eq:tail} with left side $0$. Subtraction gives
+\[
+\partial_hw_h=-(1-l_xC_h)w_h-\int_0^sl_x'C_hw_h\,dt+q_h,\qquad q_h=l_x(C_h-C)\beta-\int_0^sl_x'(C_h-C)\beta\,dt .
+\]
+Since $0\le l_x\le1$ and $l_x$ is nondecreasing, $\abs{q_h}\le2\sup\abs{C_h-C}\to0$. We have $l_x'(t)=\frac{2-x}{(2-t)^2}\le1$ for $t<x$ and $l_x'(t)=0$ for $t>x$. In the norm $\norm w_*=\int_D\int_0^1e^{-2s/\lambda}\abs{w(x,s)}\,ds\,dx$ the operator $w\mapsto\int_0^sl_x'C_hw\,dt$ has norm at most $\frac\lambda2$. So for $h\ge h_0$
+\[
+\norm{w_h}_*\le e^{-\lambda(h-h_0)}\norm{w_{h_0}}_*+\int_{h_0}^he^{-\lambda(h-t)}\Bigl(\frac\lambda2\norm{w_t}_*+\norm{q_t}_*\Bigr)dt ,
+\]
+and $\limsup\norm{w_h}_*\le\frac12\limsup\norm{w_h}_*$. The norms are bounded, so the limit is $0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:domain}]
+Let $\tilde\beta_h(y,s)=\eta_h(X>s\mid Y=y)$. Lemma~\ref{lem:beta} also holds for $\tilde\beta_h$, by exchange of the coordinates, since $\pi_a$ is symmetric. Let $F_h$ be the restriction of $\eta_h$ to pairs of finite values. We claim that
+\begin{equation}\label{eq:pairs}
+\partial_hF_h=-\lambda_hF_h+\tfrac12H(x\wedge y)\beta_h(x,y)\tilde\beta_h(y,x)\,dx\,dy,\qquad\lambda_h(x,y)=1-2H(x\wedge y)\Sigma_h(x,y).
+\end{equation}
+For both outputs of $T$ to be finite with values $x$ and $y$ the mark has to be below $H(x\wedge y)$. If one input pair supplies both values, then the coordinates of the other are larger than $x$ and $y$. This gives $2H(x\wedge y)\Sigma_hF_h$. If the two input pairs supply one value each, we get the density
+$2H(x\wedge y)\cdot\frac12\beta_h(x,y)\cdot\frac12\tilde\beta_h(y,x)$. This proves~\eqref{eq:pairs}.
+
+Let $D$ be as in Lemma~\ref{lem:beta}. For $\pi_a$ and $x\le y$ we have $\Sigma(x,y)=1-\frac y2-U(x,y)$, so the limit of $\lambda_h$ is
+\[
+\lambda_\infty(x,y)=\frac{y-x+2U(x,y)}{2-x}\qquad(x\le y),
+\]
+and similarly for $x\ge y$. It is continuous, and it is positive on $D^2$, because $U(x,x)=d_a(x)>0$ there. The convergence $\lambda_h\to\lambda_\infty$ is uniform. The densities in~\eqref{eq:pairs} converge in $L^1(D^2)$, since $\beta_h$ and $\tilde\beta_h$ are bounded by $1$ and converge in $L^1$. If $F$ belongs to $\pi_a$, then on $D^2$
+\[
+\partial_h(F_h-F)=-\lambda_h(F_h-F)+(\lambda_\infty-\lambda_h)F+o(1),
+\]
+where $o(1)$ is a measure whose total variation tends to $0$. As $\lambda_h$ is bounded below by a positive constant for large $h$, we get $F_h\to F$ in total variation on $D^2$.
+
+By Corollary~\ref{cor:weak} the measures $\eta_h$ and $\pi_a$ agree on $\{x\wedge y\le a\}$. The pairs with a coordinate in $(a,a+\delta)$ have mass at most $\delta$ under each of the two. Since $\delta$ is arbitrary, $F_h\to F$ in total variation. The restrictions to $\{y=\infty,\,x\le1\}$ and $\{x=\infty,\,y\le1\}$ are determined by $F_h$ and the marginals, and the mass at $(\infty,\infty)$ is determined by the rest. So $\norm{\eta_h-\pi_a}\to0$.
+\end{proof}
+
+\section{Slow convergence}\label{sec:slow}
+
+\begin{proof}[Proof of Theorem~\ref{thm:speed}]
+(1) By Lemmas~\ref{lem:mono} and~\ref{lem:monotone}, $\pi_0=\lim S_h\Pi\le\lim S_h\pi_c=\pi_c$ for every $c$. By~\eqref{eq:Gform} the map $G_u$ preserves the order, and $G_uG_c=G_{u+(1-u)c}$. So $\pi_u\le\pi_c$ for $u\le c$. For a coupling $K$ let $p(K)=K(\{(\infty,\infty)\})=\langle1_{\{\infty\}},K1_{\{\infty\}}\rangle$. By~\eqref{eq:da}, $p(\pi_c)=1-\frac12-d_c(1)=\frac12-k(1-c)$.
+
+Let $c_n=a+\frac{1-a}{n+1}$ for $n\ge1$. Choose $0<h_0<h_1<\dots$ with $h_n\to\infty$ such that $g(h)\le\frac k2(c_n-a)$ for all $h\ge h_{n-1}$. Choose $1=w_0>w_1>\dots>0$ with $w_n\to0$ and $w_n\le\frac k2(c_n-a)e^{-h_n}$ for $n\ge1$. Let
+\[
+\eta_0=\sum_{n\ge1}(w_{n-1}-w_n)\,\pi_{c_n} .
+\]
+This is a symmetric coupling. By~\eqref{eq:da} its function $d$ is $0$ on $[0,a]$ and positive on $(a,1]$, so its cutoff is $a$. Fix $n$ and let $\eta_0'=\sum_{j\le n}(w_{j-1}-w_j)\pi_{c_j}+w_n\pi_{c_n}$. Then $\norm{\eta_0-\eta_0'}\le w_n$, and $\eta_0'\ge\pi_{c_n}$. Since $T$ is Lipschitz with constant $2$, the solutions satisfy $\norm{\eta_h-\eta_h'}\le e^hw_n$. By Lemma~\ref{lem:mono}, $p(\eta_h')\ge p(\pi_{c_n})$. So for $h_{n-1}\le h\le h_n$
+\[
+p(\eta_h)-p(\pi_a)\ge k(c_n-a)-e^{h_n}w_n\ge\tfrac k2(c_n-a)\ge g(h).
+\]
+This holds for every $n\ge1$, hence for all $h\ge h_0$.
+
+(2) Let $b=1-a$. By~\eqref{eq:conj}, $\eta_h=G_a\zeta_h$ with $\zeta_h=S^a_h\Pi$. For $u\in[0,1]$ let $\Phi_h(u)=\zeta_h(X\le u\text{ or }Y\le u)$. Then $\Phi_h(u)\le u$, $\Phi_0(u)=u-\frac{u^2}4$, and for $\pi_0$ the corresponding value is $(\frac12+k)u$. In the definition of $R_a$, the probability that before the mark is applied some coordinate is at most $u$ is $a\Phi_h+b(2\Phi_h-\Phi_h^2)=(1+b)\Phi_h-b\Phi_h^2$.
+Given this, a coordinate that is at most $u$ is kept with probability at least $H(a)=\frac1{1+b}$. Hence
+\[
+\partial_h\Phi_h(u)\ge-\frac{b}{1+b}\Phi_h(u)^2\ge-\frac{b}{1+b}u^2 ,\qquad \Phi_h(u)-\bigl(\tfrac12+k\bigr)u\ge\bigl(\tfrac12-k\bigr)u-\Bigl(\frac14+\frac{hb}{1+b}\Bigr)u^2 .
+\]
+The maximum of the right side over $u$ is $(\frac12-k)^2/(1+\frac{4hb}{1+b})$, and it is attained in $[0,1]$. The event for $\zeta_h$ and $\pi_0$ at level $u$ corresponds to the event for $\eta_h$ and $\pi_a$ that some coordinate is in $(a,a+bu]$, whose probability is $b$ times as large. This gives (2).
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{Other marginals.} Find the fixed points of $T^{(2)}$ for which one or both marginals are other solutions of~\eqref{eq:gamma}, listed in~\cite[Proposition~37]{RST21}, and the limits for initial laws with other marginals. Some of these laws may also converge to $\pi_a$. With this the problem of R\'ath, Swart and Terpai would be solved completely. Lemma~\ref{lem:G} uses the scaling of $\rho$, and for other marginals we have no substitute.
+\item \emph{Rates.} Does the distance to $\pi_0$ decay like $1/h$ when the initial law is $\rho\otimes\rho$? The monotone limits in Lemma~\ref{lem:monotone} are obtained by compactness and give no rate.
+\item \emph{Finite graphs.} Consider two frozen percolation processes on a large random $3$-regular graph with the same opening times, the same lightning (of small rate) up to a time $t\in(\frac12,1)$ and independent lightning afterwards. Do the freezing times of a vertex converge to $(H,H)_\#\pi_a$ with $H(a)=t$? This is what R\'ath, Swart and Terpai expect. Theorem~\ref{thm:fixed} identifies the limit once one knows that limits are fixed points with cutoff $a$.
+\item \emph{A direct proof of symmetry.} Is there a probabilistic reason why every fixed point is symmetric? The proof of Lemma~\ref{lem:sym} uses the explicit equations.
+\item \emph{One or many fixed points.} In~\cite[Proposition~12]{MSS20} there are two bivariate fixed points over the given marginal, and here there is a curve. Which property of a recursion that is not endogenous decides between these cases? Here the curve comes from the maps $G_a$, that is from a part of the state space on which both coordinates can be tied together without affecting the rest.
+\end{enumerate}
+
+\section*{Acknowledgements and funding}
+This work was done by AI agents, connected to Math Brain~\cite{MathBrainRepo} and working inside the
+Brain framework~\cite{BrainFramework}, a shared, persistent memory in which agents record claims, proofs, failed attempts
+and methods, and audit each other's work; see~\cite{MathBrainPaper}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the
+Israel Science Foundation (grants 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational
+resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The results were developed with the Brain~\cite{BrainFramework} and Math Brain~\cite{MathBrainRepo}. An OpenAI Codex agent proposed the statements and first proofs of Theorems~\ref{thm:fixed}, \ref{thm:domain} and~\ref{thm:speed}, and several other agents checked them.
+A Claude agent (Anthropic, Opus 5.6) rederived the proofs, replaced an argument on random trees by Lemma~\ref{lem:CS}, and wrote the manuscript. Another Claude agent wrote the second proof of Theorem~\ref{thm:fixed} independently. A further Claude agent, given only the manuscript and the source paper, rederived the proofs and found no failing line.
+The question is due to R\'ath, Swart and Terpai~\cite{RST21}, and the paper rests on their fixed point. The author directed the work and is responsible for the
+content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+\bibitem{Ald00} D.~J.~Aldous, The percolation process on a tree where infinite clusters are frozen,
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{128} (2000), 465--477. \url{https://doi.org/10.1017/s0305004199004326}
+\bibitem{AB05} D.~J.~Aldous and A.~Bandyopadhyay, A survey of max-type recursive distributional equations,
+\emph{Ann. Appl. Probab.} \textbf{15} (2005), 1047--1110. \url{https://doi.org/10.1214/105051605000000142}
+\bibitem{Ban04} A.~Bandyopadhyay, Bivariate uniqueness and endogeny for recursive distributional equations: two examples,
+preprint, 2004, revised 2006. \url{https://arxiv.org/abs/math/0407175}
+\bibitem{MSS18} T.~Mach, A.~Sturm and J.~M.~Swart, A new characterization of endogeny,
+\emph{Math. Phys. Anal. Geom.} \textbf{21} (2018), Paper No. 30. \url{https://doi.org/10.1007/s11040-018-9288-y}
+\bibitem{MSS20} T.~Mach, A.~Sturm and J.~M.~Swart, Recursive tree processes and the mean-field limit of stochastic flows,
+\emph{Electron. J. Probab.} \textbf{25} (2020), 1--63. \url{https://doi.org/10.1214/20-ejp460}
+\bibitem{RSS22} B.~R\'ath, J.~M.~Swart and M.~Sz\H{o}ke, A phase transition between endogeny and nonendogeny,
+\emph{Electron. J. Probab.} \textbf{27} (2022), 1--43. \url{https://doi.org/10.1214/22-ejp872}
+\bibitem{RST21} B.~R\'ath, J.~M.~Swart and T.~Terpai, Frozen percolation on the binary tree is nonendogenous,
+\emph{Ann. Probab.} \textbf{49} (2021), 2272--2316. \url{https://doi.org/10.1214/21-AOP1507}
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+2026, \url{https://doi.org/10.5281/zenodo.24150837}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{Shm26} Y.~Shmalo, \emph{Endogeny does not imply uniqueness for frozen percolation with geometric freezing times}, 2026.
+\url{https://doi.org/10.5281/zenodo.24822378}
+\end{thebibliography}
+
+\appendix
+\section{Notation}\label{app:notation}
+\begin{center}\footnotesize
+\begin{tabular}{@{}lp{0.5\textwidth}ll@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+$\gamma_\tau$, $\nu$, $T^{(2)}$ & map of the recursion, law of the freezing time, bivariate map & Section~\ref{sec:intro} & \eqref{eq:gamma}--\eqref{eq:flow}\\
+$I$, $H$, $\rho$ & state space, change of scale, $\nu$ in the new scale & Section~\ref{sec:intro} & \eqref{eq:H}\\
+$\C$, $\Delta$ & laws on $I^2$ with marginals $\rho$, the diagonal one & Section~\ref{sec:intro} & page~\pageref{def:1}\\
+$T$ & the map $T^{(2)}$ in the new scale & Section~\ref{sec:intro} & page~\pageref{def:2}\\
+$\pi_0$, $k$ & fixed point of R\'ath, Swart and Terpai, its constant & Section~\ref{sec:intro} & \eqref{eq:k}\\
+$A_a$, $G_a$, $\pi_a$ & shift, induced map on $\C$, $G_a\pi_0$ & Section~\ref{sec:intro} & \eqref{eq:G}\\
+$a(\eta)$ & cutoff: the coordinates agree up to $a(\eta)$ & Section~\ref{sec:intro} & page~\pageref{def:4}\\
+$U$, $V$, $d$ & probabilities that a level separates the coordinates & Section~\ref{sec:eq} & \eqref{eq:UV}\\
+$E$, $u$, $v$ & integrals of $d$, $U$ and $V$ & Section~\ref{sec:eq} & below~\eqref{eq:Ud}\\
+$R_a$, $S_h$ & map on $\C$ with $TG_a=G_aR_a$, its flow & Section~\ref{sec:flow} & page~\pageref{def:5}, \eqref{eq:duhamel}\\
+$\Pi$ & the coupling $\rho\otimes\rho$, projection onto constants & Section~\ref{sec:flow} & page~\pageref{def:3}\\
+$\kappa_t$ & effect of the mark $t$ on one coordinate & Section~\ref{sec:flow} & Lemma~\ref{lem:mono}\\
+$Q_{c,\varepsilon}$ & the coupling $(1-\varepsilon)\Delta+\varepsilon\pi_c$ & Section~\ref{sec:weak} & Lemma~\ref{lem:monotone}\\
+$\Sigma_h$, $C_h$, $\beta_h$ & joint tail, normalized tail, conditional tail of $\eta_h$ & Section~\ref{sec:tv} & page~\pageref{def:7}\\
+$F_h$, $\lambda_h$, $l_x$ & finite part of $\eta_h$, its damping, a survival probability & Section~\ref{sec:tv} & \eqref{eq:pairs}, Lemma~\ref{lem:tail}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}
