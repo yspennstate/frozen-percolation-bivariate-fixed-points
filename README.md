@@ -1,5 +1,7 @@
 # Fixed points of frozen percolation on the binary tree and their domains of attraction
 
+Zenodo: [doi:10.5281/zenodo.25566546](https://doi.org/10.5281/zenodo.25566546) (all versions).
+
 Yitzchak Shmalo
 
 In frozen percolation on the binary tree a cluster stops growing when it becomes infinite. B. Ráth, J. M. Swart and T. Terpai
